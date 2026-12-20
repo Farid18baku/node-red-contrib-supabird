@@ -1,0 +1,195 @@
+[
+  {
+    "id": "sb_cfg",
+    "type": "supabird-config",
+    "name": "SupaBird account",
+    "baseUrl": ""
+  },
+  {
+    "id": "tab1",
+    "type": "tab",
+    "label": "SupaBird example",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "inj_draft",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Save a draft",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "payload": "A draft saved from Node-RED.",
+    "payloadType": "str",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "draft"
+      ]
+    ]
+  },
+  {
+    "id": "draft",
+    "type": "supabird-create-post",
+    "z": "tab1",
+    "name": "",
+    "account": "sb_cfg",
+    "mode": "draft",
+    "text": "payload",
+    "textType": "msg",
+    "scheduledAt": "scheduled_at",
+    "scheduledAtType": "msg",
+    "networks": "",
+    "socialSet": "",
+    "x": 360,
+    "y": 80,
+    "wires": [
+      [
+        "dbg"
+      ]
+    ]
+  },
+  {
+    "id": "inj_list",
+    "type": "inject",
+    "z": "tab1",
+    "name": "List my drafts",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 160,
+    "wires": [
+      [
+        "list"
+      ]
+    ]
+  },
+  {
+    "id": "list",
+    "type": "supabird-list-posts",
+    "z": "tab1",
+    "name": "",
+    "account": "sb_cfg",
+    "kind": "drafts",
+    "limit": 10,
+    "socialSet": "",
+    "x": 360,
+    "y": 160,
+    "wires": [
+      [
+        "dbg"
+      ]
+    ]
+  },
+  {
+    "id": "inj_ideas",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Generate 5 ideas",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "ideas"
+      ]
+    ]
+  },
+  {
+    "id": "ideas",
+    "type": "supabird-generate-ideas",
+    "z": "tab1",
+    "name": "",
+    "account": "sb_cfg",
+    "writingStyle": "myStyle",
+    "creators": "",
+    "numberOfPosts": 5,
+    "instructions": "",
+    "socialSet": "",
+    "pollSeconds": 4,
+    "timeoutSeconds": 300,
+    "x": 380,
+    "y": 240,
+    "wires": [
+      [
+        "dbg"
+      ]
+    ]
+  },
+  {
+    "id": "inj_me",
+    "type": "inject",
+    "z": "tab1",
+    "name": "Who am I?",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 320,
+    "wires": [
+      [
+        "me"
+      ]
+    ]
+  },
+  {
+    "id": "me",
+    "type": "supabird-me",
+    "z": "tab1",
+    "name": "",
+    "account": "sb_cfg",
+    "x": 340,
+    "y": 320,
+    "wires": [
+      [
+        "dbg"
+      ]
+    ]
+  },
+  {
+    "id": "dbg",
+    "type": "debug",
+    "z": "tab1",
+    "name": "SupaBird answer",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 620,
+    "y": 160,
+    "wires": []
+  }
+]

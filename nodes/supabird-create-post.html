@@ -1,0 +1,97 @@
+<script type="text/javascript">
+  RED.nodes.registerType('supabird-create-post', {
+    category: 'SupaBird',
+    color: '#F25B1E',
+    defaults: {
+      name: { value: '' },
+      account: { value: '', type: 'supabird-config', required: true },
+      mode: { value: 'draft' },
+      text: { value: 'payload' },
+      textType: { value: 'msg' },
+      scheduledAt: { value: 'scheduled_at' },
+      scheduledAtType: { value: 'msg' },
+      networks: { value: '' },
+      socialSet: { value: '' }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'supabird.png',
+    label: function () { return this.name || ('SupaBird ' + ({ draft: 'save draft', schedule: 'schedule post', next_slot: 'post to next slot' }[this.mode] || 'create post')) },
+    paletteLabel: 'create post',
+    oneditprepare: function () {
+      $('#node-input-text').typedInput({ types: ['msg', 'flow', 'global', 'str'], typeField: '#node-input-textType' })
+      $('#node-input-scheduledAt').typedInput({ types: ['msg', 'flow', 'global', 'str'], typeField: '#node-input-scheduledAtType' })
+      var toggle = function () { $('.supabird-when-row').toggle($('#node-input-mode').val() === 'schedule') }
+      $('#node-input-mode').on('change', toggle)
+      toggle()
+    }
+  })
+</script>
+
+<script type="text/html" data-template-name="supabird-create-post">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-mode"><i class="fa fa-paper-plane"></i> Action</label>
+    <select id="node-input-mode">
+      <option value="draft">Save as draft (nothing goes out)</option>
+      <option value="schedule">Schedule for a date and time</option>
+      <option value="next_slot">Add to the next free posting slot</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-text"><i class="fa fa-pencil"></i> Text</label>
+    <input type="text" id="node-input-text" style="width:70%">
+    <input type="hidden" id="node-input-textType">
+  </div>
+  <div class="form-row supabird-when-row">
+    <label for="node-input-scheduledAt"><i class="fa fa-clock-o"></i> Time</label>
+    <input type="text" id="node-input-scheduledAt" style="width:70%">
+    <input type="hidden" id="node-input-scheduledAtType">
+  </div>
+  <div class="form-row">
+    <label for="node-input-networks"><i class="fa fa-share-alt"></i> Networks</label>
+    <input type="text" id="node-input-networks" placeholder="x, linkedin, threads (empty = default)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-socialSet"><i class="fa fa-folder-o"></i> Social set</label>
+    <input type="text" id="node-input-socialSet" placeholder="name, id or handle (only if you have several)">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="supabird-create-post">
+  <p>Saves a post to your SupaBird Drafts, schedules it for a date and time, or puts it in your next free posting slot.</p>
+  <p>This node never posts straight away. Scheduled posts are published by SupaBird at the chosen time.</p>
+  <h3>Inputs</h3>
+  <dl class="message-properties">
+    <dt>text <span class="property-type">string</span></dt>
+    <dd>The post text, from the property set in the Text field (default <code>msg.payload</code>).</dd>
+    <dt class="optional">scheduled_at <span class="property-type">string</span></dt>
+    <dd>For "Schedule": ISO 8601 date-time in the future, at most a year ahead.</dd>
+    <dt class="optional">thread <span class="property-type">array</span></dt>
+    <dd>A list of strings to post as a thread (1 to 25). Replaces the text.</dd>
+    <dt class="optional">networks <span class="property-type">string | array</span></dt>
+    <dd>Overrides the Networks field: <code>x</code>, <code>linkedin</code>, <code>threads</code>, <code>bluesky</code>, <code>instagram</code>, <code>tiktok</code>, <code>facebook</code> or <code>all</code>.</dd>
+    <dt class="optional">social_set <span class="property-type">string</span></dt>
+    <dd>Overrides the Social set field. Needed when the account has several sets.</dd>
+    <dt class="optional">media_urls <span class="property-type">array</span></dt>
+    <dd>Public image URLs to attach (up to 20).</dd>
+    <dt class="optional">platform_texts <span class="property-type">object</span></dt>
+    <dd>Different text per network, e.g. <code>{ "linkedin": "..." }</code>.</dd>
+    <dt class="optional">mode <span class="property-type">string</span></dt>
+    <dd><code>draft</code>, <code>schedule</code> or <code>next_slot</code>, when the Action field is left to the message.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd>SupaBird's answer: the saved draft, or the scheduled post (<code>id</code>, <code>status</code>, <code>scheduled_at</code>, <code>cross_post</code>). Long posting calls are waited for.</dd>
+  </dl>
+  <h3>Details</h3>
+  <p>Errors (no plan, rate limit, unknown social set) are raised as node errors; catch them with a Catch node. The API allows 20 writes a minute.</p>
+</script>

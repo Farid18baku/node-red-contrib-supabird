@@ -1,0 +1,81 @@
+<script type="text/javascript">
+  RED.nodes.registerType('supabird-generate-ideas', {
+    category: 'SupaBird',
+    color: '#F25B1E',
+    defaults: {
+      name: { value: '' },
+      account: { value: '', type: 'supabird-config', required: true },
+      writingStyle: { value: 'myStyle' },
+      creators: { value: '' },
+      numberOfPosts: { value: 10, validate: function (v) { return v === '' || (+v >= 5 && +v <= 20) } },
+      instructions: { value: '' },
+      socialSet: { value: '' },
+      pollSeconds: { value: 4 },
+      timeoutSeconds: { value: 300 }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'supabird.png',
+    label: function () { return this.name || 'SupaBird generate ideas' },
+    paletteLabel: 'generate ideas'
+  })
+</script>
+
+<script type="text/html" data-template-name="supabird-generate-ideas">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-writingStyle"><i class="fa fa-pencil"></i> Style</label>
+    <select id="node-input-writingStyle">
+      <option value="myStyle">My style</option>
+      <option value="creators">Creators' style</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-creators"><i class="fa fa-users"></i> Creators</label>
+    <input type="text" id="node-input-creators" placeholder="X usernames, comma separated (max 10)">
+  </div>
+  <div class="form-row">
+    <label for="node-input-numberOfPosts"><i class="fa fa-list-ol"></i> Ideas</label>
+    <input type="number" id="node-input-numberOfPosts" min="5" max="20" style="width:80px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-instructions"><i class="fa fa-comment-o"></i> Instructions</label>
+    <input type="text" id="node-input-instructions" placeholder="Optional">
+  </div>
+  <div class="form-row">
+    <label for="node-input-socialSet"><i class="fa fa-folder-o"></i> Social set</label>
+    <input type="text" id="node-input-socialSet" placeholder="Optional">
+  </div>
+  <div class="form-row">
+    <label for="node-input-pollSeconds"><i class="fa fa-refresh"></i> Poll every</label>
+    <input type="number" id="node-input-pollSeconds" min="1" style="width:80px"> s
+    &nbsp; give up after <input type="number" id="node-input-timeoutSeconds" min="30" style="width:80px"> s
+  </div>
+</script>
+
+<script type="text/html" data-help-name="supabird-generate-ideas">
+  <p>Asks SupaBird for post ideas and waits for the result. Idea generation runs as a background job that takes 30 seconds to 3 minutes; this node polls the job until it is done.</p>
+  <h3>Inputs (all optional)</h3>
+  <dl class="message-properties">
+    <dt>writing_style <span class="property-type">string</span></dt><dd><code>myStyle</code> or <code>creators</code>.</dd>
+    <dt>creators <span class="property-type">string | array</span></dt><dd>X usernames to learn from (up to 10). Sets the idea source to those creators; otherwise ideas come from your own posts.</dd>
+    <dt>number_of_posts <span class="property-type">number</span></dt><dd>5 to 20.</dd>
+    <dt>instructions <span class="property-type">string</span></dt><dd>Extra direction for the ideas.</dd>
+    <dt>inspiration_posts <span class="property-type">array</span></dt><dd>Up to 50 posts to draw on.</dd>
+    <dt>social_set <span class="property-type">string</span></dt><dd>Which brand to use.</dd>
+  </dl>
+  <p>Each field in the editor wins over the matching message property when it is filled in.</p>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">array</span></dt><dd>The ideas, each with <code>id</code> and <code>content</code>.</dd>
+    <dt>job_id <span class="property-type">string</span></dt><dd>The SupaBird job id.</dd>
+  </dl>
+  <p>Each idea costs credits from the account's SupaBird wallet. An account with too little post history gets an error from SupaBird saying so.</p>
+</script>

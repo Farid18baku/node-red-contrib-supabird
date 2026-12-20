@@ -1,0 +1,60 @@
+{
+  "name": "@supabird/node-red-contrib-supabird",
+  "version": "1.0.0",
+  "description": "Node-RED nodes for SupaBird, the social media growth agent: save drafts, schedule posts, generate ideas and list posts through the SupaBird REST API.",
+  "license": "MIT",
+  "author": "Farid Sukurov <farid@supabird.io> (https://supabird.io)",
+  "homepage": "https://github.com/Farid18baku/node-red-contrib-supabird#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Farid18baku/node-red-contrib-supabird.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Farid18baku/node-red-contrib-supabird/issues"
+  },
+  "keywords": [
+    "node-red",
+    "supabird",
+    "social-media",
+    "scheduling",
+    "x",
+    "twitter",
+    "linkedin",
+    "threads",
+    "bluesky",
+    "instagram",
+    "tiktok",
+    "content"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "node-red": {
+    "version": ">=3.0.0",
+    "nodes": {
+      "supabird-config": "nodes/supabird-config.js",
+      "supabird-me": "nodes/supabird-me.js",
+      "supabird-create-post": "nodes/supabird-create-post.js",
+      "supabird-generate-ideas": "nodes/supabird-generate-ideas.js",
+      "supabird-list-posts": "nodes/supabird-list-posts.js"
+    }
+  },
+  "files": [
+    "nodes",
+    "lib",
+    "examples",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "mocha \"test/**/*_spec.js\" --timeout 10000",
+    "test:live": "node test/live_check.js",
+    "validate": "node-red-dev validate"
+  },
+  "devDependencies": {
+    "mocha": "^10.0.0",
+    "node-red": "^4.0.0",
+    "node-red-node-test-helper": "^0.3.4",
+    "should": "^13.2.3"
+  }
+}

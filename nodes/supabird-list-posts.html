@@ -1,0 +1,63 @@
+<script type="text/javascript">
+  RED.nodes.registerType('supabird-list-posts', {
+    category: 'SupaBird',
+    color: '#F25B1E',
+    defaults: {
+      name: { value: '' },
+      account: { value: '', type: 'supabird-config', required: true },
+      kind: { value: 'scheduled' },
+      limit: { value: 20, validate: function (v) { return v === '' || (+v >= 1 && +v <= 100) } },
+      socialSet: { value: '' }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'supabird.png',
+    label: function () { return this.name || ('SupaBird list ' + this.kind) },
+    paletteLabel: 'list posts'
+  })
+</script>
+
+<script type="text/html" data-template-name="supabird-list-posts">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+  <div class="form-row">
+    <label for="node-input-kind"><i class="fa fa-list"></i> List</label>
+    <select id="node-input-kind">
+      <option value="scheduled">Scheduled posts</option>
+      <option value="published">Published posts</option>
+      <option value="drafts">Drafts</option>
+      <option value="saved">Saved ideas and posts</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label for="node-input-limit"><i class="fa fa-sort-numeric-asc"></i> Limit</label>
+    <input type="number" id="node-input-limit" min="1" max="100" style="width:80px">
+  </div>
+  <div class="form-row">
+    <label for="node-input-socialSet"><i class="fa fa-folder-o"></i> Social set</label>
+    <input type="text" id="node-input-socialSet" placeholder="Optional: name, id or handle">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="supabird-list-posts">
+  <p>Lists posts from your SupaBird account, newest first: scheduled, published, drafts, or saved ideas and posts.</p>
+  <h3>Inputs (all optional)</h3>
+  <dl class="message-properties">
+    <dt>kind <span class="property-type">string</span></dt><dd><code>scheduled</code>, <code>published</code>, <code>drafts</code> or <code>saved</code>, when the editor field is empty.</dd>
+    <dt>limit <span class="property-type">number</span></dt><dd>Page size. Scheduled: up to 100; published: up to 25; drafts and saved: up to 50.</dd>
+    <dt>cursor <span class="property-type">string</span></dt><dd>The <code>next_cursor</code> of a previous answer, to get the next page.</dd>
+    <dt>social_set <span class="property-type">string</span></dt><dd>Restrict to one brand.</dd>
+  </dl>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">array</span></dt><dd>The posts. Every item has a stable <code>id</code> and a <code>created_at</code>, so a flow that polls on a timer can skip ids it has already seen.</dd>
+    <dt>has_more <span class="property-type">boolean</span></dt><dd>True when another page exists.</dd>
+    <dt>next_cursor <span class="property-type">string</span></dt><dd>Pass back as <code>msg.cursor</code> for the next page.</dd>
+  </dl>
+</script>

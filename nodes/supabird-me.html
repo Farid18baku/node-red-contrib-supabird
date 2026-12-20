@@ -1,0 +1,35 @@
+<script type="text/javascript">
+  RED.nodes.registerType('supabird-me', {
+    category: 'SupaBird',
+    color: '#F25B1E',
+    defaults: {
+      name: { value: '' },
+      account: { value: '', type: 'supabird-config', required: true }
+    },
+    inputs: 1,
+    outputs: 1,
+    icon: 'supabird.png',
+    label: function () { return this.name || 'SupaBird me' },
+    paletteLabel: 'me'
+  })
+</script>
+
+<script type="text/html" data-template-name="supabird-me">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name">
+  </div>
+  <div class="form-row">
+    <label for="node-input-account"><i class="fa fa-user"></i> Account</label>
+    <input type="text" id="node-input-account">
+  </div>
+</script>
+
+<script type="text/html" data-help-name="supabird-me">
+  <p>Returns the SupaBird account behind the API key (<code>GET /v1/me</code>). Use it to check a connection.</p>
+  <h3>Outputs</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd><code>name</code>, <code>x_username</code>, <code>plan</code>, <code>handles</code>, <code>social_sets_count</code>, <code>auth</code>.</dd>
+  </dl>
+</script>

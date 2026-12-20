@@ -1,0 +1,53 @@
+<script type="text/javascript">
+  RED.nodes.registerType('supabird-config', {
+    category: 'config',
+    defaults: {
+      name: { value: '' },
+      baseUrl: { value: '' }
+    },
+    credentials: {
+      apiKey: { type: 'password' }
+    },
+    label: function () { return this.name || 'SupaBird account' },
+    oneditprepare: function () {
+      var node = this
+      $('#supabird-test').on('click', function () {
+        var out = $('#supabird-test-result').text('Testing...').css('color', '')
+        $.ajax({
+          url: 'supabird/test', method: 'POST', contentType: 'application/json',
+          data: JSON.stringify({ id: node.id, apiKey: $('#node-config-input-apiKey').val(), baseUrl: $('#node-config-input-baseUrl').val() })
+        }).done(function (r) {
+          if (r.ok) out.text('Connected as ' + r.name + ' (@' + r.x_username + ', ' + r.plan + ' plan)').css('color', 'green')
+          else out.text(r.error).css('color', 'red')
+        }).fail(function () { out.text('Request failed').css('color', 'red') })
+      })
+    }
+  })
+</script>
+
+<script type="text/html" data-template-name="supabird-config">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="SupaBird account">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-apiKey"><i class="fa fa-key"></i> API key</label>
+    <input type="password" id="node-config-input-apiKey" placeholder="sb_live_...">
+  </div>
+  <div class="form-row">
+    <label for="node-config-input-baseUrl"><i class="fa fa-globe"></i> API URL</label>
+    <input type="text" id="node-config-input-baseUrl" placeholder="https://api.supabird.io (default)">
+  </div>
+  <div class="form-row">
+    <button type="button" id="supabird-test" class="red-ui-button">Test connection</button>
+    <span id="supabird-test-result" style="margin-left:8px"></span>
+  </div>
+  <div class="form-tips">Create a key in SupaBird under <b>Profile &rarr; API &amp; Apps</b>. The API needs a SupaBird Pro plan or trial. The key is stored in Node-RED's encrypted credentials and is never exported with the flow.</div>
+</script>
+
+<script type="text/html" data-help-name="supabird-config">
+  <p>Holds the SupaBird API key used by the SupaBird nodes.</p>
+  <p>Make a key in the SupaBird app under <b>Profile &rarr; API &amp; Apps</b> (it starts with <code>sb_live_</code>). The key lives in Node-RED's credentials store, so it is not part of exported flows.</p>
+  <p><b>Test connection</b> calls <code>GET /v1/me</code> and shows the account name.</p>
+  <p>The SupaBird API needs a Pro plan or a trial; without one every call answers <code>402 plan_required</code>.</p>
+</script>
