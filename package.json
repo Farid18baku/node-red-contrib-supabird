@@ -1,6 +1,6 @@
 {
   "name": "@supabird/node-red-contrib-supabird",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Node-RED nodes for SupaBird, the social media growth agent: save drafts, schedule posts, generate ideas and list posts through the SupaBird REST API.",
   "license": "MIT",
   "author": "Farid Sukurov <farid@supabird.io> (https://supabird.io)",

@@ -4,7 +4,7 @@
 
 ## You need
 
-- A SupaBird account on a Pro plan or trial (the API answers `402 plan_required` without one). Sign up at https://supabird.io.
+- A SupaBird account. SupaBird is a paid app with a free trial; there is no free plan. Without a plan or trial the API answers `402 plan_required`. Sign up at https://supabird.io.
 - A SupaBird API key: in the SupaBird app open **Profile → API & Apps** and create a key (it starts with `sb_live_`, and is shown once).
 - Node-RED 3.0 or newer, Node.js 18 or newer.
 
